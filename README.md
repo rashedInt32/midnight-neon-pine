@@ -16,6 +16,46 @@ This isn't a new plugin to maintain—it's a **Configuration Recipe** that skins
 Simply create or overwrite `~/.config/nvim/lua/plugins/theme.lua` with the following block:
 
 ```lua
+local c = {
+  -- backgrounds
+  base = "#011627",
+  surface = "#0b2233",
+  overlay = "#102a3f",
+  cursorline_bg = "#061e33",
+  visual_bg = "#4a7c9e",
+
+  -- neutrals
+  subtle = "#7f9db2",
+  comment = "#7a9a9a",
+
+  -- rose-pine accents
+  foam = "#5fb3d9", -- variable.builtin, info, CursorLineNr, tag.attribute
+  gold = "#e0af68", -- types, regex, warn
+  iris = "#cbb4ff", -- functions
+  iris_bright = "#c8b6ff", -- function.definition
+  pine = "#6fb1a0", -- numbers, constants, imports, escapes
+  olive = "#8fbf7f", -- strings, hint
+  sql = "#b5d98c",
+  love = "#e06c75", -- errors
+  rose = "#c678dd", -- tags
+  mint = "#7aa2f7",
+
+  -- structural scaffolding
+  keyword = "#3e80a8",
+  operator = "#4a6b80",
+  operator_subtle = "#56738a",
+  punctuation = "#6f94a6",
+  module = "#a890c4",
+
+  -- identifiers
+  variable = "#9bb5c7",
+  parameter = "#8bb4ff",
+  member = "#b794f6",
+
+  -- custom
+  effect_gen = "#e09cb0",
+}
+
 return {
   "rose-pine/neovim",
   name = "rose-pine",
@@ -33,104 +73,140 @@ return {
 
     palette = {
       main = {
-        base = "#011627",
-        surface = "#0b2233",
-        overlay = "#102a3f",
+        base = c.base,
+        surface = c.surface,
+        overlay = c.overlay,
 
-        subtle = "#7f9db2", -- lifted slightly
-        comment = "#7a9a9a",
+        subtle = c.subtle,
+        comment = c.comment,
 
-        foam = "#5fb3d9",
-        gold = "#e0af68",
-        iris = "#cbb4ff",
+        foam = c.foam,
+        gold = c.gold,
+        iris = c.iris,
 
-        pine = "#6fb1a0",
-        olive = "#8fbf7f",
-        sql = "#b5d98c",
+        pine = c.pine,
+        olive = c.olive,
+        sql = c.sql,
 
-        love = "#e06c75",
-        keyword = "#4f8fb3",
-        operator = "#4a6b80",
+        love = c.love,
+        keyword = c.keyword,
+        operator = c.operator_subtle,
 
-        mint = "#7aa2f7",
-        rose = "#c678dd",
+        mint = c.mint,
+        rose = c.rose,
       },
     },
 
     highlight_groups = {
-
       --------------------------------------------------
-      -- STRUCTURAL CORE
-      --------------------------------------------------
-
-      ["@function"] = { fg = "#c8b6ff" },
-      ["@function.definition"] = { fg = "#5fb3d9", bold = true },
-
-      ["@type"] = { fg = "#e0af68" },
-      ["@type.definition"] = { fg = "#e0af68", bold = true },
-
-      --------------------------------------------------
-      -- FLOW FIELD
+      -- STRUCTURAL SCAFFOLDING — quiet slate
+      -- Keywords/operators/punctuation recede so verbs and data lead.
       --------------------------------------------------
 
-      ["@function.call"] = { fg = "#cbb4ff" },
-      ["@function.method.call"] = { fg = "#cbb4ff" },
+      ["@keyword"] = { fg = c.keyword },
+      ["@keyword.function"] = { fg = c.keyword },
+      ["@keyword.type"] = { fg = c.keyword },
+      ["@keyword.modifier"] = { fg = c.keyword },
+      ["@keyword.conditional"] = { fg = c.keyword },
+      ["@keyword.repeat"] = { fg = c.keyword },
+      ["@keyword.import"] = { fg = c.pine },
+      ["@keyword.export"] = { fg = c.pine },
+      ["@keyword.return"] = { fg = c.keyword },
+      ["@keyword.operator"] = { fg = c.keyword },
+      ["@keyword.coroutine"] = { fg = c.keyword },
+      ["@keyword.exception"] = { fg = c.keyword },
+      ["@keyword.control"] = { fg = c.keyword },
+      ["@keyword.storage"] = { fg = c.keyword },
+      ["@keyword.sql"] = { fg = c.sql, bold = true },
 
-      ["@tag"] = { fg = "#c678dd" },
-      ["@tag.builtin"] = { fg = "#6fb1a0" },
-
-      ["@_jsx_attribute"] = { fg = "#5fb3d9" },
-      ["@tag.attribute"] = { fg = "#5fb3d9" },
-
-      ["@variable.member"] = { fg = "#b794f6" },
-      ["@property"] = { fg = "#b794f6" },
-
-      ["@variable.parameter"] = { fg = "#8bb4ff" },
-
-      --------------------------------------------------
-      -- DATA SURFACE
-      --------------------------------------------------
-
-      ["@variable"] = { fg = "#9bb5c7" }, -- lifted for readability
-
-      ["@variable.builtin"] = { fg = "#5fb3d9", bold = true },
-      ["@variable.defaultLibrary"] = { fg = "#5fb3d9", bold = true },
-
-      ["@string"] = { fg = "#8fbf7f" },
-      ["@number"] = { fg = "#6fb1a0" },
-      ["@boolean"] = { fg = "#6fb1a0" },
-      ["@constant"] = { fg = "#6fb1a0" },
+      ["@operator"] = { fg = c.operator },
+      ["@punctuation.bracket"] = { fg = c.punctuation },
+      ["@punctuation.delimiter"] = { fg = c.punctuation },
 
       --------------------------------------------------
-      -- LANGUAGE CONTROL
+      -- DEFINITIONS — most prominent. Bold reserved for declarations.
       --------------------------------------------------
 
-      ["@keyword"] = { fg = "#5fb3d9" },
-      ["@keyword.control"] = { fg = "#5fb3d9" },
-      ["@keyword.storage"] = { fg = "#c678dd", bold = true },
-      ["@keyword.return"] = { fg = "#5fb3d9" },
-      ["@keyword.sql"] = { fg = "#b5d98c", bold = true },
+      ["@function"] = { fg = c.iris },
+      ["@function.call"] = { fg = c.iris },
+      ["@function.method"] = { fg = c.iris },
+      ["@function.method.call"] = { fg = c.iris },
+      ["@function.builtin"] = { fg = c.iris },
+      ["@function.definition"] = { fg = c.iris_bright, bold = true },
 
-      ["@operator"] = { fg = "#4a6b80" },
+      ["@type"] = { fg = c.gold },
+      ["@type.builtin"] = { fg = c.gold },
+      ["@type.definition"] = { fg = c.gold, bold = true },
 
-      ["@punctuation.bracket"] = { fg = "#6f94a6" },
-      ["@punctuation.delimiter"] = { fg = "#6f94a6" },
+      -- Namespaces are containers, not types — calmer mauve.
+      ["@module"] = { fg = c.module },
 
       --------------------------------------------------
-      -- CONTEXT PERIPHERY
+      -- DATA / VALUES
       --------------------------------------------------
 
-      ["@comment"] = {
-        fg = "#7a9a9a",
-        italic = true,
-      },
+      ["@string"] = { fg = c.olive },
+      ["@string.regexp"] = { fg = c.gold },
+      ["@string.escape"] = { fg = c.pine },
+      ["@string.special"] = { fg = c.pine },
 
-      CursorLine = { bg = "#061e33" },
-      Visual = { bg = "#2d5a7d" },
-      CursorLineNr = { fg = "#5fb3d9", bold = true },
+      ["@number"] = { fg = c.pine },
+      ["@number.float"] = { fg = c.pine },
+      ["@boolean"] = { fg = c.pine },
+      ["@constant"] = { fg = c.pine },
+      ["@constant.builtin"] = { fg = c.pine },
+      ["@constant.macro"] = { fg = c.pine },
 
-      Error = { fg = "#e06c75", bold = true },
-      Warning = { fg = "#e0af68", bold = true },
+      --------------------------------------------------
+      -- IDENTIFIERS
+      --------------------------------------------------
+
+      ["@variable"] = { fg = c.variable },
+      ["@variable.builtin"] = { fg = c.foam, bold = true },
+      ["@variable.parameter"] = { fg = c.parameter },
+      ["@variable.member"] = { fg = c.member },
+      ["@property"] = { fg = c.member },
+
+      --------------------------------------------------
+      -- JSX / MARKUP
+      --------------------------------------------------
+
+      ["@tag"] = { fg = c.rose },
+      ["@tag.builtin"] = { fg = c.pine },
+      ["@tag.attribute"] = { fg = c.foam },
+      ["@_jsx_attribute"] = { fg = c.foam },
+
+      --------------------------------------------------
+      -- COMMENTS
+      --------------------------------------------------
+
+      ["@comment"] = { fg = c.comment, italic = true },
+      ["@comment.documentation"] = { fg = c.comment, italic = true },
+
+      --------------------------------------------------
+      -- UI
+      --------------------------------------------------
+
+      CursorLine = { bg = c.cursorline_bg },
+      Visual = { bg = c.visual_bg },
+      CursorLineNr = { fg = c.foam, bold = true },
+
+      Error = { fg = c.love, bold = true },
+      Warning = { fg = c.gold, bold = true },
+
+      DiagnosticError = { fg = c.love, bold = true },
+      DiagnosticWarn = { fg = c.gold, bold = true },
+      DiagnosticInfo = { fg = c.foam, bold = true },
+      DiagnosticHint = { fg = c.olive, bold = true },
+
+      --------------------------------------------------
+      -- CUSTOM
+      --------------------------------------------------
+
+      -- Effect.gen is a program-opener — the "do-notation" of Effect.
+      -- Warm rose-pink: cool-on-cool blends, warm advances against the
+      -- deep teal base, so the marker leaps off the page.
+      EffectGen = { fg = c.effect_gen, bold = true },
     },
   },
 
@@ -141,24 +217,45 @@ return {
     vim.api.nvim_create_autocmd("LspAttach", {
       callback = function()
         local map = {
-          ["@lsp.type.function"] = "@function.call",
-          ["@lsp.type.method"] = "@function.method.call",
-
+          -- Functions
+          ["@lsp.type.function"] = "@function",
+          ["@lsp.typemod.function.declaration"] = "@function.definition",
+          ["@lsp.typemod.function.definition"] = "@function.definition",
           ["@lsp.typemod.function.defaultLibrary"] = "@function",
 
-          ["@lsp.type.variable"] = "@variable",
+          -- Methods: declarations bold, calls (incl. on built-in containers) lavender.
+          ["@lsp.type.method"] = "@function.method.call",
+          ["@lsp.typemod.method.declaration"] = "@function.definition",
+          ["@lsp.typemod.method.definition"] = "@function.definition",
+          ["@lsp.typemod.method.defaultLibrary"] = "@function.method.call",
+
+          -- Parameters and properties
           ["@lsp.type.parameter"] = "@variable.parameter",
           ["@lsp.type.property"] = "@property",
 
-          -- Fix struct object keys - prevent declaration modifier from making them gold
-          ["@lsp.typemod.class.declaration"] = "@variable.member",
-
+          -- Types: references calm, declarations bright gold bold.
           ["@lsp.type.class"] = "@type",
           ["@lsp.type.interface"] = "@type",
           ["@lsp.type.enum"] = "@type",
-          ["@lsp.type.namespace"] = "@type",
+          ["@lsp.type.type"] = "@type",
+          ["@lsp.type.typeParameter"] = "@type",
+          ["@lsp.typemod.class.declaration"] = "@variable.member",
+          ["@lsp.typemod.class.definition"] = "@variable.member",
+          ["@lsp.typemod.interface.declaration"] = "@type.definition",
+          ["@lsp.typemod.interface.definition"] = "@type.definition",
+          ["@lsp.typemod.enum.declaration"] = "@type.definition",
+          ["@lsp.typemod.enum.definition"] = "@type.definition",
+          ["@lsp.typemod.type.declaration"] = "@type.definition",
+          ["@lsp.typemod.type.definition"] = "@type.definition",
 
-          ["@lsp.type.keyword"] = "@keyword",
+          -- The Effect-key move: namespaces are NOT types.
+          ["@lsp.type.namespace"] = "@module",
+
+          -- Enum members read as constants.
+          ["@lsp.type.enumMember"] = "@constant",
+
+          -- Decorators
+          ["@lsp.type.decorator"] = "@function",
         }
 
         for from, to in pairs(map) do
@@ -166,20 +263,13 @@ return {
         end
       end,
     })
-    vim.api.nvim_set_hl(0, "EffectOp", {
-      fg = "#e06c75",
-      bold = true,
-      italic = false,
-    })
 
-    vim.api.nvim_create_autocmd({ "BufEnter" }, {
+    -- Mark Effect.gen as special — it opens an Effect program scope,
+    -- visually distinct from regular Effect.<method> operations.
+    vim.api.nvim_create_autocmd("BufEnter", {
       pattern = { "*.ts", "*.tsx" },
       callback = function()
-        vim.fn.matchadd(
-          "EffectOp",
-          [[\<Effect\.\(gen\|fn\|pipe\|map\|flatMap\|catchTag\|provide\|tap\|all\|run\|try\|fail\|sync\|async\|maybe\|option\)\>]],
-          95
-        )
+        vim.fn.matchadd("EffectGen", [[\<Effect\.\(gen\|fn\)\>]], 95)
       end,
     })
   end,
